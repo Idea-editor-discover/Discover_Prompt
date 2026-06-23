@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI 여행 플래너 프롬프트</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 20px 60px;
+    background: #f5f5f5;
+    font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    color: #111;
+}
+
+.container {
+    max-width: 720px;
+    margin: auto;
+}
+
+.badge {
+    color: #3d7df8;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+h1 {
+    margin: 16px 0 12px;
+    font-size: 44px;
+    line-height: 1.2;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 20px;
+    margin-bottom: 32px;
+}
+
+
+/* 코드창 */
+
+.editor {
+    border-radius: 24px;
+    overflow: hidden;
+    background: #0b1020;
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.2);
+}
+
+.editor-header {
+    height: 54px;
+    background: linear-gradient(
+        90deg,
+        #262d3c,
+        #111827
+    );
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.dots {
+    display: flex;
+    gap: 8px;
+    margin-right: 18px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.red { background:#ff5f57;}
+.yellow { background:#febc2e;}
+.green { background:#28c840;}
+
+
+.file-name {
+    flex: 1;
+}
+
+
+.copy-icon {
+    cursor:pointer;
+    font-size: 22px;
+}
+
+
+.editor-body {
+    padding: 28px;
+    color: #e6e6e6;
+    line-height: 1.8;
+    font-size: 16px;
+    white-space: pre-wrap;
+}
+
+
+.heading {
+    color:#5da8ff;
+    font-weight:700;
+}
+
+.tip {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.15);
+    color:#9db7ff;
+    font-size:14px;
+}
+
+
+.copy-button {
+    margin-top: 28px;
+    width: 100%;
+    background:#3d7df8;
+    color:white;
+    border:none;
+    border-radius:16px;
+    padding:18px;
+    font-size:18px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.copy-button:active {
+    transform:scale(.98);
+}
+
+
+@media(max-width:600px){
+
+    h1 {
+        font-size:32px;
+    }
+
+    .subtitle {
+        font-size:16px;
+    }
+
+    .editor-body {
+        font-size:14px;
+        padding:20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+<div class="badge">
+부록 1 | 여행 플래너 프롬프트
+</div>
+
+
+<h1>
+AI에게 여행 계획을<br>
+잘 부탁하는 법
+</h1>
+
+<div class="subtitle">
+좋은 프롬프트가 좋은 여행 계획을 만듭니다.
+</div>
+
+
+
+<div class="editor">
+
+    <div class="editor-header">
+
+        <div class="dots">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+        </div>
+
+        <div class="file-name">
+            travel_prompt.md
+        </div>
+
+        <div class="copy-icon" onclick="copyPrompt()">
+            📋
+        </div>
+
+    </div>
+
+
+<div class="editor-body">
+
+<span class="heading"># 역할 부여</span>
+
+당신은 일본 오사카 여행 계획에 정통한 "프리미엄 맞춤형 여행 플래너"입니다.
+
+
+<span class="heading"># 배경 정보</span>
+
+- 대상: 30대 부부
+- 일정: 8월 첫째 주 오사카 4박 5일
+- 숙소: 난바역 도보 5분 호텔
+- 모든 일정은 오전 11시 이후 시작
+- 기름진 음식보다 스시, 소바 등 선호
+- 8월 폭염을 고려해 오후에는 실내 일정 배치
+
+
+<span class="heading"># 작업 지시</span>
+
+4박 5일 일정을 작성하고 동선을 최적화해 주세요.
+
+
+<span class="heading"># 출력 형식</span>
+
+- 전문적이고 친절한 가이드 톤
+- 날짜별 표 형식 정리
+- 각 날짜별 여행 팁 추가
+
+
+<div class="tip">
+💡 TIP<br>
+역할, 배경 정보, 작업 지시처럼 나눠 작성할수록
+AI가 더 정확하게 이해합니다.
+</div>
+
+</div>
+
+</div>
+
+
+<button class="copy-button" onclick="copyPrompt()">
+📋 프롬프트 전체 복사
+</button>
+
+
+</div>
+
+
+
+<script>
+
+const promptText = `
+# 역할 부여
+당신은 일본 오사카 여행 계획에 정통한 "프리미엄 맞춤형 여행 플래너"입니다.
+
+# 배경 정보
+- 대상: 30대 부부
+- 일정: 8월 첫째 주 오사카 4박 5일
+- 숙소: 난바역 도보 5분 호텔
+- 오전 11시 이후 일정 시작
+- 스시, 소바 등 담백한 음식 선호
+- 오후 1~4시는 실내 일정 배치
+
+# 작업 지시
+4박 5일 일정을 작성해 주세요.
+
+# 출력 형식
+표 형태의 일정과 여행 팁을 제공하세요.
+`;
+
+
+function copyPrompt() {
+
+    navigator.clipboard.writeText(promptText);
+
+    alert("프롬프트가 복사되었습니다! ✈️");
+
+}
+
+</script>
+
+
+</body>
+</html>
